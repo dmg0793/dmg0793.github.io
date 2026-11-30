@@ -13,7 +13,7 @@ mathjax: true
 classes: casi
 ---
 
-> This series is a running set of notes on the bootstrap, written from a measure-theoretic setup.
+> This series is a running set of notes on the bootstrap.
 
 **Reference.** Billingsley (1995), *Probability and Measure*, 3rd ed.
 

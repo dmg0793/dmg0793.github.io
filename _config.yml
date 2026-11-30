@@ -54,11 +54,13 @@ footer:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/dmg0793"
-    - label: "Feed"
-      icon: "fas fa-fw fa-rss-square"
-      url: "/feed.xml"
 
 defaults:
+  # 모든 페이지(첫 화면·About·목록)에 노트 스타일을 건다 (2026-11-30)
+  - scope:
+      path: ""
+    values:
+      classes: casi
   - scope:
       path: ""
       type: posts

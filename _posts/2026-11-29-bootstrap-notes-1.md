@@ -15,7 +15,7 @@ classes: casi
 
 > This series is a running set of notes on the bootstrap.
 
-**Reference.** Billingsley (1995), *Probability and Measure*, 3rd ed.
+**References.** Billingsley (1995), *Probability and Measure*, 3rd ed. CASI denotes Efron and Hastie (2016), *Computer Age Statistical Inference*.
 
 ---
 
@@ -38,13 +38,13 @@ $$
 x_j := (x_{j_1}, \dots, x_{j_n}) \in \mathcal{X}^n .
 $$
 
-Here $$S : \mathcal{X}^n \to \mathbb{R}$$ (Borel measurable) need
+Here the statistic $$S : \mathcal{X}^n \to \mathbb{R}$$ (Borel measurable) must satisfy
 
 $$
 S(x_\sigma) = S(x) \qquad \forall x \in \mathcal{X}^n \text{ and every permutation } \sigma \text{ of } [n].
 $$
 
-$$\forall x \in \mathcal{X}^n$$,
+$$\forall x \in \mathcal{X}^n$$, the empirical measure of $$x$$ is
 
 $$
 \hat F_x(A) = \frac1n \sum_{i=1}^n \mathbb{I}(x_i \in A), \qquad A \in \mathcal{B}^d .
@@ -58,7 +58,7 @@ Q_x := U^{\otimes n} \circ \pi_x^{-1},
 Q_x(E) = U^{\otimes n}\bigl(\lbrace j \in [n]^n : x_j \in E \rbrace\bigr), \quad E \in \mathcal{B}^{dn}.
 $$
 
-Then following holds.
+Then the following holds.
 
 <div class="math-box box-lemma" markdown="1">
 <span class="math-box-title">Lemma 1.2.</span> $$Q_x = \hat F_x^{\otimes n}$$.
@@ -91,6 +91,8 @@ m(x) &= \mathbb{E}\, S(X^*) = \sum_{j \in [n]^n} S(x_j) \cdot \frac{1}{n^n}, \\
 \end{aligned}
 $$
 
+$$m(x)$$ is the bootstrap mean of $$S$$. $$\widehat{\mathrm{se}}_{\mathrm{boot}}(x)$$ is the ideal bootstrap standard error: it is what Monte Carlo resampling gives as the number of bootstrap replications goes to infinity. <span class="ref">Ref. CASI p. 161, (10.20)</span>
+
 ---
 
 ## 2. Counting resamples
@@ -111,7 +113,7 @@ $$
 U^{\otimes n}\lbrace j : N(j) = \nu \rbrace = \frac{n!}{\nu_1! \cdots \nu_n!} \cdot \frac{1}{n^n}.
 $$
 
-If $$N(j) = N(j')$$ then $$S(x_j) = S(x_{j'})$$.
+If $$N(j) = N(j')$$ then $$S(x_j) = S(x_{j'})$$, because $$x_{j'}$$ is then a permutation of $$x_j$$ and $$S$$ is symmetric.
 
 $$\Delta_n$$ is the set of combinations with repetition of $$n$$ indices from $$[n]$$, so
 
@@ -119,12 +121,14 @@ $$
 \#\Delta_n = {}_n\mathrm{H}_n = \binom{2n-1}{n}.
 $$
 
+So $$m(x)$$ can be computed from the $$\#\Delta_n$$ classes $$\lbrace j : N(j) = \nu \rbrace$$ with the weights above.
+
 ---
 
 ## 3. Bootstrap bias; the sample mean and its square
 
 $$
-m(x) - S(x) = \widehat{\mathrm{bias}}_{\mathrm{boot}}(x)
+m(x) - S(x) =: \widehat{\mathrm{bias}}_{\mathrm{boot}}(x)
 $$
 
 e.g. $$d = 1$$, $$S(x) = \bar x$$.
@@ -140,17 +144,17 @@ $$
 \end{aligned}
 $$
 
-and
+The middle step uses independence (so the covariances vanish) and the common distribution $$\hat F_x$$. And
 
 $$
 \operatorname{Var} X_1^* = \mathbb{E} (X_1^* - \bar x)^2 = \frac1n \sum_{i=1}^n (x_i - \bar x)^2 =: \hat c(x).
 $$
 
-The middle step uses independence (so the covariances vanish) and the common distribution $$\hat F_x$$.
-
 $$
 \Rightarrow\quad \frac{\hat c(x)}{n} = \operatorname{Var} S(X^*).
 $$
+
+Hence for $$S(x) = \bar x$$ the bootstrap bias is $$0$$ and $$\widehat{\mathrm{se}}_{\mathrm{boot}}(x) = (\hat c(x)/n)^{1/2}$$. The variance is used again in the next example.
 
 For $$d = 1$$, $$S(x) = \bar x^2$$,
 
@@ -167,3 +171,7 @@ by the example $$S(x) = \bar x$$ above, where $$\overline{X^*} = \frac1n \sum_i 
 $$
 \Rightarrow\quad \widehat{\mathrm{bias}}_{\mathrm{boot}}(x) = \frac{\hat c(x)}{n}.
 $$
+
+---
+
+*Next in the series: quantiles, pivots, and bootstrap confidence intervals.*

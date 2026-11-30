@@ -85,3 +85,75 @@ search: false
 .math-proof:last-child::after {
   content: "\25A0";
 }
+
+/* ============================================================
+   CASI 노트 스타일 (Bootstrap Notes 시리즈, 2026-11-29)
+   front matter 에 `classes: casi` 를 단 글에만 걸린다.
+   노트 PDF(CH10·CH15 엄밀노트)와 같은 모양: 파랑 하나(RGB 23,111,192),
+   세리프 본문, 가운데 정렬 파란 절 제목, 상자 없는 정리 머리.
+   ============================================================ */
+$casi-blue: rgb(23, 111, 192);
+
+body.casi {
+  .page__content {
+    font-family: "STIX Two Text", "Times New Roman", Times, serif;
+    font-size: 1.02em;
+    line-height: 1.65;
+  }
+  .page__title {
+    font-family: "STIX Two Text", "Times New Roman", Times, serif;
+    text-align: center;
+    font-weight: 400;
+  }
+  .page__content h2 {
+    font-family: "STIX Two Text", "Times New Roman", Times, serif;
+    color: $casi-blue;
+    text-align: center;
+    font-weight: 700;
+    border-bottom: none;
+    margin-top: 2.2em;
+  }
+  .page__content hr { display: none; }
+  .page__content blockquote {
+    border-left-color: $casi-blue;
+    font-style: normal;
+    color: #444;
+  }
+  a { color: $casi-blue; }
+
+  /* 정리·정의: 상자 없이 파란 머리만 */
+  .math-box {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 1.1rem 0;
+    font-size: 1em;
+  }
+  .math-box .math-box-title {
+    display: inline;
+    color: $casi-blue;
+    font-weight: 700;
+    margin: 0 0.4em 0 0;
+  }
+  .math-box .math-box-title .note-name { font-weight: 400; }
+  /* 정리류 본문은 기울임 (LaTeX plain 스타일) */
+  .box-lemma, .box-theorem, .box-proposition, .box-corollary {
+    font-style: italic;
+    mjx-container { font-style: normal; }
+    .math-box-title { font-style: normal; }
+  }
+
+  /* 증명 머리와 끝 표시 */
+  .proof-head { font-style: italic; }
+  .qed { float: right; color: $casi-blue; }
+
+  /* 근거 꼬리표: 오른쪽 끝 파란 작은 대문자 */
+  .ref {
+    display: block;
+    text-align: right;
+    color: $casi-blue;
+    font-size: 0.85em;
+    font-variant: small-caps;
+    font-style: normal;
+  }
+}

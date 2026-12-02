@@ -43,7 +43,7 @@ plugins:
 author:
   name : "Yongha Woo"
   avatar : "/assets/images/bio-photo.jpg"
-  bio : "M.S. student in statistics at Seoul National University."
+  bio : ""
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
